@@ -4,14 +4,16 @@ A simple, polished Python Pomodoro timer with persistent completed-task history.
 
 ## Features
 
-- Configurable focus, short-break, and long-break durations
+- Configurable focus, short-break, and long-break durations in the terminal app
 - Multiple Pomodoro cycles
 - Persistent JSON history of completed sessions
-- Human-readable terminal countdown
+- Desktop GUI with a configurable daily focus goal and progress indicator
+- Encouraging feedback as you work toward and reach your goal
 
 ## Requirements
 
 - Python 3.9 or newer
+- Tkinter for the desktop GUI (usually included with Python; some Linux distributions package it separately)
 
 ## Installation
 
@@ -25,13 +27,21 @@ On Windows, activate the environment with `.venv\\Scripts\\activate`.
 
 ## Usage
 
-Start a standard 25-minute session:
+Start the desktop app:
+
+```bash
+pythonpomodoro-gui
+```
+
+The GUI starts with an eight-session daily focus goal (four hours of focused time at 25 minutes per session). Adjust the target using the control next to “Today's focus goal.” It counts completed sessions for the current local day and celebrates when the target is reached. The goal is a flexible guide, not a measure of your worth; adjust it to fit your day.
+
+Start a standard terminal session:
 
 ```bash
 pythonpomodoro --task "Write report"
 ```
 
-Run one-minute focus sessions for development or demonstration:
+Run one-minute sessions in the terminal for development or demonstration:
 
 ```bash
 pythonpomodoro --task "Test timer" --work-minutes 1
@@ -43,10 +53,11 @@ View completed sessions:
 pythonpomodoro --history
 ```
 
-Alternatively, run the package directly:
+Alternatively, run either interface as a module:
 
 ```bash
 python -m pythonpomodoro --task "Write report"
+python -m pythonpomodoro.gui
 ```
 
 Completed sessions are stored by default at `~/.pythonpomodoro/history.json`.
@@ -59,18 +70,4 @@ Install test and quality tools:
 python -m pip install -e ".[test]"
 python -m pytest
 python -m ruff check src tests
-```
-
-## Project structure
-
-```text
-src/pythonpomodoro/
-  __init__.py
-  __main__.py
-  cli.py
-  history.py
-  timer.py
-tests/
-pyproject.toml
-README.md
 ```
