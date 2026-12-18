@@ -10,6 +10,10 @@ A simple, polished Python focus timer with persistent completed-task history.
 - Desktop GUI with a configurable daily focus goal and progress indicator
 - Encouraging feedback as you work toward and reach your goal
 
+## GUI Preview
+
+![QuietCycle desktop app showing the focus timer and daily goal progress](screenshots/main_gui.png)
+
 ## Requirements
 
 - Python 3.9 or newer
