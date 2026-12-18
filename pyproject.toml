@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pythonpomodoro"
+name = "quietcycle"
 version = "1.0.0"
-description = "A simple, polished Python Pomodoro timer with persistent completed-task history"
+description = "A simple, polished Python focus timer with persistent completed-task history"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
@@ -15,8 +15,8 @@ authors = [{name = "rsikha"}]
 test = ["pytest>=7", "ruff>=0.5"]
 
 [project.scripts]
-pythonpomodoro = "pythonpomodoro.cli:main"
-pythonpomodoro-gui = "pythonpomodoro.gui:main"
+quietcycle = "quietcycle.cli:main"
+quietcycle-gui = "quietcycle.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

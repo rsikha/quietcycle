@@ -1,4 +1,4 @@
-"""Desktop Pomodoro timer with a configurable daily accomplishment goal."""
+"""Desktop focus timer with a configurable daily accomplishment goal."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from .goal import completed_sessions_today, goal_message
 from .history import DEFAULT_HISTORY, load_history, save_history
 
 
-class PomodoroApp:
+class QuietCycleApp:
     """A compact Tkinter interface for focus sessions and daily progress."""
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Python Pomodoro")
+        self.root.title("QuietCycle")
         self.root.geometry("520x570")
         self.root.minsize(460, 520)
         self.root.configure(bg="#f5f2ec")
@@ -163,7 +163,7 @@ class PomodoroApp:
 
 def main() -> None:
     root = tk.Tk()
-    PomodoroApp(root)
+    QuietCycleApp(root)
     root.mainloop()
 
 

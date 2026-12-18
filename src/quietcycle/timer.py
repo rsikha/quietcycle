@@ -1,4 +1,4 @@
-"""Pomodoro timing utilities."""
+"""Focus timing utilities."""
 
 from __future__ import annotations
 

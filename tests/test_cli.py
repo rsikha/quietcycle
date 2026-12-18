@@ -2,7 +2,7 @@
 
 import pytest
 
-from pythonpomodoro.cli import parse_args, positive_minutes
+from quietcycle.cli import parse_args, positive_minutes
 
 
 def test_positive_minutes_accepts_integer():

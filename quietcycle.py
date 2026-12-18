@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""A small terminal Pomodoro timer with persistent completed-task history.
+"""A small terminal QuietCycle focus timer with persistent completed-task history.
 
-Run ``python pythonpomodoro.py --task "Write report"`` to start a focus session.
-Completed focus sessions are saved to ``~/.pythonpomodoro/history.json`` by
+Run ``python quietcycle.py --task "Write report"`` to start a focus session.
+Completed focus sessions are saved to ``~/.quietcycle/history.json`` by
 default. Use ``--history`` to review them.
 """
 
@@ -16,7 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-DEFAULT_HISTORY = Path.home() / ".pythonpomodoro" / "history.json"
+DEFAULT_HISTORY = Path.home() / ".quietcycle" / "history.json"
+LEGACY_HISTORY = Path.home() / ".pythonpomodoro" / "history.json"
 
 
 def timestamp() -> str:
@@ -29,7 +30,19 @@ def load_history(path: Path) -> list[dict[str, Any]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return []
+        if path != DEFAULT_HISTORY:
+            return []
+        try:
+            data = json.loads(LEGACY_HISTORY.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return []
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Could not read legacy history at {LEGACY_HISTORY}: {exc}") from exc
+
+        if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
+            raise RuntimeError(f"Legacy history file {LEGACY_HISTORY} has an unexpected format.")
+        save_history(path, data)
+        return data
     except (OSError, json.JSONDecodeError) as exc:
         raise RuntimeError(f"Could not read history at {path}: {exc}") from exc
 
@@ -99,7 +112,7 @@ def positive_minutes(value: str) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="A focused Pomodoro timer that remembers completed work sessions."
+        description="A focus timer that remembers completed work sessions."
     )
     parser.add_argument("--task", default="Untitled task", help="what you are working on")
     parser.add_argument(
@@ -135,7 +148,7 @@ def main() -> int:
 
         sessions = load_history(args.history_file)
         task = args.task.strip() or "Untitled task"
-        print(f"Pomodoro started. Task: {task}")
+        print(f"QuietCycle started. Task: {task}")
 
         for cycle in range(1, args.cycles + 1):
             started_at = timestamp()

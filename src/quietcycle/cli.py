@@ -1,4 +1,4 @@
-"""Command-line interface for the Pomodoro timer."""
+"""Command-line interface for the QuietCycle focus timer."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def positive_minutes(value: str) -> int:
 
 def parse_args(args: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="A focused Pomodoro timer that remembers completed work sessions."
+        description="A focus timer that remembers completed work sessions."
     )
     parser.add_argument("--task", default="Untitled task", help="what you are working on")
     parser.add_argument("--work-minutes", type=positive_minutes, default=25, help="focus-session length (default: 25)")
@@ -42,7 +42,7 @@ def run(args: argparse.Namespace) -> int:
 
         sessions = load_history(args.history_file)
         task = args.task.strip() or "Untitled task"
-        print(f"Pomodoro started. Task: {task}")
+        print(f"QuietCycle started. Task: {task}")
 
         for cycle in range(1, args.cycles + 1):
             started_at = timestamp()

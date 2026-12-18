@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from pythonpomodoro.goal import completed_sessions_today, goal_message
+from quietcycle.goal import completed_sessions_today, goal_message
 
 
 def test_counts_only_sessions_completed_on_requested_local_date():
