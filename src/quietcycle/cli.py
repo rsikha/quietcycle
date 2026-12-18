@@ -25,13 +25,34 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
         description="A focus timer that remembers completed work sessions."
     )
     parser.add_argument("--task", default="Untitled task", help="what you are working on")
-    parser.add_argument("--work-minutes", type=positive_minutes, default=25, help="focus-session length (default: 25)")
-    parser.add_argument("--short-break", type=positive_minutes, default=5, help="short break length (default: 5)")
-    parser.add_argument("--long-break", type=positive_minutes, default=15, help="long break length (default: 15)")
-    parser.add_argument("--cycles", type=positive_minutes, default=1, help="number of focus sessions to run (default: 1)")
-    parser.add_argument("--history-file", type=Path, default=DEFAULT_HISTORY, help=f"history JSON path (default: {DEFAULT_HISTORY})")
+    parser.add_argument(
+        "--work-minutes",
+        type=positive_minutes,
+        default=25,
+        help="focus-session length (default: 25)",
+    )
+    parser.add_argument(
+        "--short-break", type=positive_minutes, default=5, help="short break length (default: 5)"
+    )
+    parser.add_argument(
+        "--long-break", type=positive_minutes, default=15, help="long break length (default: 15)"
+    )
+    parser.add_argument(
+        "--cycles",
+        type=positive_minutes,
+        default=1,
+        help="number of focus sessions to run (default: 1)",
+    )
+    parser.add_argument(
+        "--history-file",
+        type=Path,
+        default=DEFAULT_HISTORY,
+        help=f"history JSON path (default: {DEFAULT_HISTORY})",
+    )
     parser.add_argument("--history", action="store_true", help="show completed sessions and exit")
-    parser.add_argument("--no-breaks", action="store_true", help="skip breaks between focus sessions")
+    parser.add_argument(
+        "--no-breaks", action="store_true", help="skip breaks between focus sessions"
+    )
     return parser.parse_args(args)
 
 
@@ -47,12 +68,14 @@ def run(args: argparse.Namespace) -> int:
         for cycle in range(1, args.cycles + 1):
             started_at = timestamp()
             countdown(f"Focus session {cycle}/{args.cycles}: {task}", args.work_minutes)
-            sessions.append({
-                "task": task,
-                "started_at": started_at,
-                "completed_at": timestamp(),
-                "duration_minutes": args.work_minutes,
-            })
+            sessions.append(
+                {
+                    "task": task,
+                    "started_at": started_at,
+                    "completed_at": timestamp(),
+                    "duration_minutes": args.work_minutes,
+                }
+            )
             save_history(args.history_file, sessions)
             print(f"Saved completed session to {args.history_file}")
 

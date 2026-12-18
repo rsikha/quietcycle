@@ -34,7 +34,9 @@ class QuietCycleApp:
         style = ttk.Style(self.root)
         style.theme_use("clam")
         style.configure("TFrame", background="#f5f2ec")
-        style.configure("TLabel", background="#f5f2ec", foreground="#28332f", font=("TkDefaultFont", 11))
+        style.configure(
+            "TLabel", background="#f5f2ec", foreground="#28332f", font=("TkDefaultFont", 11)
+        )
         style.configure("Title.TLabel", font=("TkDefaultFont", 23, "bold"), foreground="#253c35")
         style.configure("Sub.TLabel", foreground="#68756e")
         style.configure("Clock.TLabel", font=("TkDefaultFont", 52, "bold"), foreground="#253c35")
@@ -42,13 +44,17 @@ class QuietCycleApp:
         style.configure("TButton", font=("TkDefaultFont", 11), padding=(14, 9))
         style.configure("Accent.TButton", background="#d66b4d", foreground="white")
         style.map("Accent.TButton", background=[("active", "#bd583d")])
-        style.configure("Horizontal.TProgressbar", troughcolor="#e2ddd3", background="#5c987b", thickness=12)
+        style.configure(
+            "Horizontal.TProgressbar", troughcolor="#e2ddd3", background="#5c987b", thickness=12
+        )
 
     def _build_ui(self) -> None:
         container = ttk.Frame(self.root, padding=(30, 24))
         container.pack(fill="both", expand=True)
         ttk.Label(container, text="Make room for focus", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(container, text="Small, intentional sessions add up.", style="Sub.TLabel").pack(anchor="w", pady=(4, 20))
+        ttk.Label(container, text="Small, intentional sessions add up.", style="Sub.TLabel").pack(
+            anchor="w", pady=(4, 20)
+        )
 
         goal_card = ttk.Frame(container, padding=(18, 15))
         goal_card.pack(fill="x", pady=(0, 20))
@@ -57,7 +63,9 @@ class QuietCycleApp:
         ttk.Label(top, text="TODAY'S FOCUS GOAL", style="Sub.TLabel").pack(side="left")
         self.goal_var = tk.IntVar(value=8)
         ttk.Label(top, text="Target sessions").pack(side="right", padx=(0, 8))
-        goal_picker = ttk.Spinbox(top, from_=1, to=24, width=4, textvariable=self.goal_var, command=self._refresh_goal)
+        goal_picker = ttk.Spinbox(
+            top, from_=1, to=24, width=4, textvariable=self.goal_var, command=self._refresh_goal
+        )
         goal_picker.pack(side="right")
         goal_picker.bind("<KeyRelease>", lambda _event: self._refresh_goal())
         self.progress = ttk.Progressbar(goal_card, maximum=8, mode="determinate")
@@ -65,7 +73,9 @@ class QuietCycleApp:
         self.progress_var = tk.StringVar()
         ttk.Label(goal_card, textvariable=self.progress_var, style="Goal.TLabel").pack(anchor="w")
         self.encouragement_var = tk.StringVar()
-        ttk.Label(goal_card, textvariable=self.encouragement_var, wraplength=410).pack(anchor="w", pady=(5, 0))
+        ttk.Label(goal_card, textvariable=self.encouragement_var, wraplength=410).pack(
+            anchor="w", pady=(5, 0)
+        )
 
         ttk.Label(container, text="WHAT ARE YOU WORKING ON?", style="Sub.TLabel").pack(anchor="w")
         self.task_var = tk.StringVar()
@@ -76,10 +86,18 @@ class QuietCycleApp:
         ttk.Label(container, textvariable=self.clock_var, style="Clock.TLabel").pack(pady=(0, 12))
         controls = ttk.Frame(container)
         controls.pack()
-        self.start_button = ttk.Button(controls, text="Start focus", style="Accent.TButton", command=self.start)
+        self.start_button = ttk.Button(
+            controls, text="Start focus", style="Accent.TButton", command=self.start
+        )
         self.start_button.pack(side="left", padx=5)
         ttk.Button(controls, text="Reset", command=self.reset).pack(side="left", padx=5)
-        ttk.Label(container, text="A completed 25-minute focus session counts toward your daily goal.", style="Sub.TLabel", wraplength=440, justify="center").pack(pady=(22, 0))
+        ttk.Label(
+            container,
+            text="A completed 25-minute focus session counts toward your daily goal.",
+            style="Sub.TLabel",
+            wraplength=440,
+            justify="center",
+        ).pack(pady=(22, 0))
 
     def _refresh_goal(self) -> None:
         try:
@@ -94,7 +112,9 @@ class QuietCycleApp:
             self.sessions = []
         completed = completed_sessions_today(self.sessions)
         self.progress.configure(maximum=target, value=min(completed, target))
-        self.progress_var.set(f"{min(completed, target)} / {target} sessions  ·  {completed * 25} focus minutes")
+        self.progress_var.set(
+            f"{min(completed, target)} / {target} sessions  ·  {completed * 25} focus minutes"
+        )
         self.encouragement_var.set(goal_message(completed, target))
 
     def start(self) -> None:
@@ -145,12 +165,16 @@ class QuietCycleApp:
         self.start_button.configure(text="Start focus")
         task = self.task_var.get().strip() or "Untitled task"
         now = datetime.now().astimezone().isoformat(timespec="seconds")
-        self.sessions.append({
-            "task": task,
-            "started_at": datetime.fromtimestamp(__import__("time").monotonic() - 25 * 60).astimezone().isoformat(timespec="seconds"),
-            "completed_at": now,
-            "duration_minutes": 25,
-        })
+        self.sessions.append(
+            {
+                "task": task,
+                "started_at": datetime.fromtimestamp(__import__("time").monotonic() - 25 * 60)
+                .astimezone()
+                .isoformat(timespec="seconds"),
+                "completed_at": now,
+                "duration_minutes": 25,
+            }
+        )
         try:
             save_history(self.history_path, self.sessions)
         except RuntimeError as exc:
@@ -158,7 +182,11 @@ class QuietCycleApp:
         self.remaining = 25 * 60
         self._show_time()
         self._refresh_goal()
-        messagebox.showinfo("Focus session complete", "You showed up for your task. Take a moment to appreciate that progress!", parent=self.root)
+        messagebox.showinfo(
+            "Focus session complete",
+            "You showed up for your task. Take a moment to appreciate that progress!",
+            parent=self.root,
+        )
 
 
 def main() -> None:
