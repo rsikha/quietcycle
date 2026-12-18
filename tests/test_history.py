@@ -2,7 +2,7 @@
 
 import json
 
-from quietcycle.history import DEFAULT_HISTORY, LEGACY_HISTORY, load_history, save_history
+from quietcycle.history import load_history, save_history
 
 
 def test_load_missing_history(tmp_path):
