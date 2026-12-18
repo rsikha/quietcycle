@@ -17,7 +17,7 @@ class QuietCycleApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("QuietCycle")
-        self.root.geometry("520x570")
+        self.root.geometry("520x600")
         self.root.minsize(460, 520)
         self.root.configure(bg="#f5f2ec")
         self.history_path = DEFAULT_HISTORY
